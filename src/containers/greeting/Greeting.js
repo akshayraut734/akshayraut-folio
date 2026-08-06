@@ -57,8 +57,8 @@ export default function Greeting() {
               <DisplayLottie animationData={landingPerson} />
             ) : (
               <img
-                alt="man sitting on table"
-                src={require("../../assets/images/manOnTable.svg")}
+                alt="manOnTable"
+                src={require("../../assets/images/heroIllustration.png")}
               ></img>
             )}
           </div>
