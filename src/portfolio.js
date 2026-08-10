@@ -219,6 +219,9 @@ const bigProjects = {
 // Achievement Section
 // Include certificates, talks etc
 
+// Achievement Section
+// Include certificates, talks etc
+
 const achievementSection = {
   title: emoji("Achievements And Certifications 🏆 "),
   subtitle:
