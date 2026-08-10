@@ -228,43 +228,43 @@ const achievementSection = {
     {
       title: "Foundations: Data, Data, Everywhere",
       subtitle: "Google — Issued December 2025",
-      image: require("./assets/images/codeInLogo.webp"),
-      imageAlt: "Google Logo",
+      image: require("./assets/images/cert-google-data.jpg"),
+      imageAlt: "Google Certificate",
       footerLink: []
     },
     {
       title: "SQL Certification Course",
       subtitle: "Intellipaat — Issued December 2025",
-      image: require("./assets/images/googleAssistantLogo.webp"),
-      imageAlt: "Intellipaat Logo",
+      image: require("./assets/images/cert-sql-intellipaat.jpg"),
+      imageAlt: "Intellipaat Certificate",
       footerLink: []
     },
     {
       title: "Data Analytics Job Simulation",
       subtitle: "Deloitte Australia via Forage — Issued June 2025",
-      image: require("./assets/images/pwaLogo.webp"),
-      imageAlt: "Deloitte Logo",
+      image: require("./assets/images/cert-deloitte-forage.jpg"),
+      imageAlt: "Deloitte Certificate",
       footerLink: []
     },
     {
       title: "Data Analytics Essentials",
       subtitle: "Cisco — Issued February 2024",
-      image: require("./assets/images/codeInLogo.webp"),
-      imageAlt: "Cisco Logo",
+      image: require("./assets/images/cert-cisco-analytics.jpg"),
+      imageAlt: "Cisco Certificate",
       footerLink: []
     },
     {
       title: "IBM Developer Skills Network",
       subtitle: "ExcelR — Issued August 2021",
-      image: require("./assets/images/googleAssistantLogo.webp"),
-      imageAlt: "IBM Logo",
+      image: require("./assets/images/cert-ibm-excelr.jpg"),
+      imageAlt: "IBM Certificate",
       footerLink: []
     },
     {
       title: "Data Science Certification",
       subtitle: "ExcelR — Issued June 2021",
-      image: require("./assets/images/pwaLogo.webp"),
-      imageAlt: "ExcelR Logo",
+      image: require("./assets/images/cert-datascience-excelr.jpg"),
+      imageAlt: "ExcelR Certificate",
       footerLink: []
     }
   ],
