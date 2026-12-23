@@ -121,7 +121,7 @@ function App() {
         ),
         e("div", { className: "nav-actions" },
           e("button", { className: "icon-button theme-button", type: "button", onClick: () => setTheme(theme === "dark" ? "light" : "dark"), "aria-label": theme === "dark" ? "Switch to light theme" : "Switch to dark theme", title: theme === "dark" ? "Light theme" : "Dark theme" }, e("span", { "aria-hidden": true }, theme === "dark" ? "☀" : "☾")),
-          e("a", { className: "nav-resume", href: "#resume" }, icon("file-alt"), "Résumé"),
+          e("a", { className: "nav-resume", href: "#resume" }, icon("file-alt"), "Resume"),
           e("button", { className: "icon-button menu-button", type: "button", onClick: () => setMenuOpen(!menuOpen), "aria-label": menuOpen ? "Close navigation" : "Open navigation", "aria-expanded": menuOpen, "aria-controls": "main-navigation" }, e("span", { "aria-hidden": true }, menuOpen ? "×" : "☰"))
         )
       )
@@ -221,7 +221,7 @@ function App() {
       ),
       e("section", { className: "section shell resume-section", id: "resume", "aria-labelledby": "resume-heading" },
         e("div", { className: "resume-card" },
-          e("div", null, e("p", { className: "eyebrow" }, "Résumé"), e("h2", { id: "resume-heading" }, "Take my experience with you."), e("p", null, "Print a résumé-friendly version of my career, skills and education, or save it as a PDF.")),
+          e("div", null, e("p", { className: "eyebrow" }, "Resume"), e("h2", { id: "resume-heading" }, "Take my experience with you."), e("p", null, "Print a resume-friendly version of my career, skills and education, or save it as a PDF.")),
           e("button", { className: "button primary", type: "button", onClick: printResume }, icon("print"), "Print / Save PDF")
         )
       ),
