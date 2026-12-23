@@ -53,7 +53,7 @@ button, a { -webkit-tap-highlight-color: transparent; }
 .navbar { height: 76px; display: flex; align-items: center; justify-content: space-between; gap: 26px; }
 .logo { display: inline-flex; align-items: center; gap: 11px; font-size: 17px; letter-spacing: -.035em; font-weight: 550; white-space: nowrap; }
 .logo b { font-weight: 750; }
-.logo-mark { display: grid; width: 38px; height: 38px; place-items: center; border: 1px solid var(--cyan); border-radius: 12px; color: var(--cyan); font-family: ui-monospace, SFMono-Regular, Consolas, monospace; font-weight: 800; font-size: 15px; letter-spacing: -.07em; }
+.logo-mark { display: block; width: 38px; height: 38px; object-fit: contain; border: 0; border-radius: 10px; flex: none; }
 .nav-links { display: flex; align-items: center; gap: 27px; font-size: 13px; font-weight: 600; color: var(--muted); }
 .nav-links a:hover, .hero-links a:hover, .contact-socials a:hover, .footer-inner a:hover { color: var(--cyan); }
 .nav-actions { display: flex; align-items: center; gap: 10px; }
@@ -172,7 +172,7 @@ button, a { -webkit-tap-highlight-color: transparent; }
 .project-link span { margin-left: auto; }
 .certificate-grid { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 18px; }
 .certificate-card { display: flex; flex-direction: column; overflow: hidden; border: 1px solid var(--line); border-radius: 15px; background: var(--surface); transition: transform .18s, border-color .18s; }
-.certificate-image { display: flex; position: relative; align-items: center; justify-content: center; background: #e8edf3; aspect-ratio: 1.7; padding: 9px; overflow: hidden; }
+.certificate-image { display: flex; position: relative; align-items: center; justify-content: center; background: #0d192c; aspect-ratio: 1.735; padding: 0; overflow: hidden; }
 .certificate-image img { width: 100%; height: 100%; object-fit: contain; display: block; }
 .certificate-expand { position: absolute; right: 10px; top: 10px; width: 29px; height: 29px; display: grid; place-items: center; border-radius: 8px; background: #112238; color: white; font-weight: 800; }
 .certificate-body { padding: 18px; }

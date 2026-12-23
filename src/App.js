@@ -114,7 +114,7 @@ function App() {
     e("header", { className: "site-header" },
       e("div", { className: "shell navbar" },
         e("a", { href: "#home", className: "logo", onClick: closeMenu, "aria-label": "Akshay Raut home" },
-          e("span", { className: "logo-mark" }, "AR"), e("span", null, "Akshay", e("b", null, " Raut"))
+          e("img", { className: "logo-mark", src: "/assets/images/akshay-brand-mark.png", alt: "", width: 38, height: 38 }), e("span", null, "Akshay", e("b", null, " Raut"))
         ),
         e("nav", { className: "nav-links" + (menuOpen ? " open" : ""), id: "main-navigation", "aria-label": "Main navigation" },
           ...nav.map(([href, label]) => e("a", { href, key: href, onClick: closeMenu }, label))
@@ -205,8 +205,8 @@ function App() {
           sectionTitle("certification-heading", "Credentials", "Always learning.", "Certificates in analytics, SQL, business intelligence and data science."),
           e("div", { className: "certificate-grid" }, ...certificates.map(([title, issuer, date, image]) =>
             e("article", { className: "certificate-card", key: image },
-              e("a", { href: "/assets/images/" + image, ...external, className: "certificate-image", "aria-label": "View certificate: " + title },
-                e("img", { src: "/assets/images/" + image, loading: "lazy", alt: title + " certificate" }),
+              e("a", { href: "/assets/images/" + image, ...external, className: "certificate-image", "aria-label": "View illustrative certificate preview: " + title },
+                e("img", { src: "/assets/images/" + image, loading: "lazy", alt: title + " illustrative certificate mockup" }),
                 e("span", { className: "certificate-expand", "aria-hidden": true }, "↗")
               ),
               e("div", { className: "certificate-body" }, e("h3", null, title), e("p", null, issuer), e("time", null, date))

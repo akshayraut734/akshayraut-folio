@@ -107,12 +107,12 @@ export const projects = [
 ];
 
 export const certificates = [
-  ["Foundations: Data, Data, Everywhere", "Google", "Dec 2025", "cert-google-data.jpg"],
-  ["SQL Certification Course", "Intellipaat", "Dec 2025", "cert-sql-intellipaat.jpg"],
-  ["Data Analytics Job Simulation", "Deloitte Australia via Forage", "Jun 2025", "cert-deloitte-forage.jpg"],
-  ["Data Analytics Essentials", "Cisco", "Feb 2024", "cert-cisco-analytics.jpg"],
-  ["IBM Developer Skills Network", "ExcelR", "Aug 2021", "cert-ibm-excelr.jpg"],
-  ["Data Science Certification", "ExcelR", "Jun 2021", "cert-datascience-excelr.jpg"]
+  ["Foundations: Data, Data, Everywhere", "Google", "Dec 2025", "cert-google-data.png"],
+  ["SQL Certification Course", "Intellipaat", "Dec 2025", "cert-sql-intellipaat.png"],
+  ["Data Analytics Job Simulation", "Deloitte Australia via Forage", "Jun 2025", "cert-deloitte-forage.png"],
+  ["Data Analytics Essentials", "Cisco", "Feb 2024", "cert-cisco-analytics.png"],
+  ["IBM Developer Skills Network", "ExcelR", "Aug 2021", "cert-ibm-excelr.png"],
+  ["Data Science Certification", "ExcelR", "Jun 2021", "cert-datascience-excelr.png"]
 ];
 
 export const education = {
