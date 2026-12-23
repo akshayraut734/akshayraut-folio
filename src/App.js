@@ -50,10 +50,11 @@ function ProjectCard({ project }) {
   return e("article", { className: "project-card" },
     e("div", { className: "project-visual " + (project.category === "NLP" ? "nlp" : "analytics") },
       e("div", { className: "project-visual-top" }, e("span", { className: "project-icon" }, icon(project.icon)), e("span", null, project.category)),
+      e("p", { className: "workflow-label" }, "Project workflow"),
       e("div", { className: "project-flow" }, ...project.steps.map((step, i) =>
         e(React.Fragment, { key: step },
           i > 0 && e("span", { className: "flow-arrow", "aria-hidden": true }, "→"),
-          e("div", { className: "flow-node" }, e("span", { className: "flow-dot", "aria-hidden": true }), step)
+          e("div", { className: "flow-node" }, e("span", { className: "flow-dot", "aria-hidden": true }, icon(i === 0 ? "database" : i === 1 ? "cogs" : project.icon)), step)
         )
       ))
     ),
@@ -79,9 +80,31 @@ function App() {
     document.documentElement.style.colorScheme = theme;
   }, [theme]);
   const nav = [
-    ["#skills", "Expertise"], ["#experience", "Experience"],
-    ["#projects", "Projects"], ["#achievements", "Certifications"], ["#contact", "Contact"]
+    ["#projects", "Work"], ["#skills", "Expertise"], ["#experience", "Experience"],
+    ["#achievements", "Credentials"], ["#contact", "Contact"]
   ];
+  useEffect(() => {
+    if (typeof IntersectionObserver === "undefined" || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const items = Array.from(document.querySelectorAll(".section-heading, .project-card, .skill-card, .job, .certificate-card, .contact-content, .impact-grid"));
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(({ target, isIntersecting }) => {
+        if (isIntersecting) {
+          target.classList.add("revealed");
+          observer.unobserve(target);
+        }
+      });
+    }, { threshold: 0.08, rootMargin: "0px 0px 24px 0px" });
+    items.forEach((item) => {
+      if (item.getBoundingClientRect().top > window.innerHeight) {
+        item.classList.add("reveal-pending");
+        observer.observe(item);
+      }
+    });
+    return () => {
+      observer.disconnect();
+      items.forEach((item) => item.classList.remove("reveal-pending", "revealed"));
+    };
+  }, []);
   const visibleProjects = filter === "All" ? projects : projects.filter((p) => p.category === filter);
   const closeMenu = () => setMenuOpen(false);
   const printResume = () => window.print();
@@ -107,8 +130,8 @@ function App() {
         e("div", { className: "shell hero-grid" },
           e("div", { className: "hero-content" },
             e("div", { className: "availability" }, e("span", { className: "status-dot" }), "Open to opportunities"),
-            e("p", { className: "hero-intro" }, "Hi, I’m Akshay Raut"),
-            e("h1", null, "Data. Insight.", e("span", null, " Impact.")),
+            e("p", { className: "hero-intro" }, "Hi, I’m"),
+            e("h1", null, "Akshay", e("span", null, "Raut.")),
             e("p", { className: "role" }, profile.role),
             e("p", { className: "hero-summary" }, profile.summary),
             e("div", { className: "hero-actions" },
@@ -118,11 +141,16 @@ function App() {
             e("div", { className: "hero-links" },
               e("a", { href: profile.github, ...external }, brand("github"), "GitHub", arrow()),
               e("a", { href: profile.linkedin, ...external }, brand("linkedin"), "LinkedIn", arrow()),
-              e("span", null, icon("map-marker-alt"), profile.location),
+              e("span", { className: "print-location" }, profile.location),
               e("a", { href: "mailto:" + profile.email, className: "print-email" }, profile.email)
             )
           ),
-          e(Dashboard)
+          e("div", { className: "hero-portrait" },
+            e("div", { className: "portrait-frame" },
+              avatarFailed ? e("span", { className: "portrait-fallback", "aria-label": "Akshay Raut" }, "AR") : e("img", { src: profile.avatar, alt: "Akshay Raut", onError: () => setAvatarFailed(true) })
+            ),
+            e("div", { className: "portrait-note" }, e("span", { className: "portrait-line", "aria-hidden": true }), "Based in ", profile.location)
+          )
         ),
         e("div", { className: "shell stats", "aria-label": "Career highlights" },
           ...[
@@ -133,8 +161,18 @@ function App() {
           ].map(([number, label]) => e("div", { className: "stat", key: label }, e("strong", null, number), e("span", null, label)))
         )
       ),
+      e("section", { className: "section shell", id: "projects", "aria-labelledby": "projects-heading" },
+        e("div", { className: "project-heading" },
+          sectionTitle("projects-heading", "Portfolio", "Selected work.", "An exploration of predictive analytics, banking and natural language processing."),
+          e("a", { className: "text-link", href: profile.github, ...external }, brand("github"), "All repositories", arrow())
+        ),
+        e("div", { className: "filter-group", role: "group", "aria-label": "Filter projects" },
+          ...["All", "Analytics", "NLP"].map((item) => e("button", { key: item, type: "button", className: "filter-button" + (filter === item ? " active" : ""), "aria-pressed": filter === item, onClick: () => setFilter(item) }, item))
+        ),
+        e("div", { className: "project-grid", "aria-live": "polite" }, ...visibleProjects.map((project) => e(ProjectCard, { project, key: project.repo })))
+      ),
       e("section", { className: "section shell", id: "skills", "aria-labelledby": "skills-heading" },
-        sectionTitle("skills-heading", "Expertise", "From raw data to real value.", "The technical tools and domain expertise behind my work."),
+        sectionTitle("skills-heading", "Expertise", "How I work.", "The technical tools and domain expertise behind my work."),
         e("div", { className: "skill-grid" }, ...skills.map((skill) =>
           e("article", { className: "skill-card", key: skill.title },
             e("div", { className: "card-icon" }, icon(skill.icon)),
@@ -145,6 +183,10 @@ function App() {
       e("section", { className: "section section-tinted", id: "experience", "aria-labelledby": "experience-heading" },
         e("div", { className: "shell" },
           sectionTitle("experience-heading", "Experience", "A career built on impact.", "My professional journey in analytics, business intelligence and data science."),
+          e("div", { className: "impact-grid" },
+            e("div", { className: "impact-intro" }, e("h3", null, "Real results, not just reports."), e("p", null, "In my current role, banking analytics and automation make complex financial data faster to access, easier to understand and more useful for decision-making.")),
+            e(Dashboard)
+          ),
           e("div", { className: "timeline" }, ...experience.map((job, i) =>
             e("article", { className: "job", key: job.company },
               e("div", { className: "timeline-side" }, e("span", { className: "timeline-dot" }), e("time", null, job.dates), i === 0 && e("span", { className: "current" }, "Current role")),
@@ -156,16 +198,6 @@ function App() {
             )
           ))
         )
-      ),
-      e("section", { className: "section shell", id: "projects", "aria-labelledby": "projects-heading" },
-        e("div", { className: "project-heading" },
-          sectionTitle("projects-heading", "Selected work", "Projects that solve problems.", "Explore my work in predictive analytics, banking and natural language processing."),
-          e("a", { className: "text-link", href: profile.github, ...external }, brand("github"), "All repositories", arrow())
-        ),
-        e("div", { className: "filter-group", role: "group", "aria-label": "Filter projects" },
-          ...["All", "Analytics", "NLP"].map((item) => e("button", { key: item, type: "button", className: "filter-button" + (filter === item ? " active" : ""), "aria-pressed": filter === item, onClick: () => setFilter(item) }, item))
-        ),
-        e("div", { className: "project-grid", "aria-live": "polite" }, ...visibleProjects.map((project) => e(ProjectCard, { project, key: project.repo })))
       ),
       e("section", { className: "section section-tinted", id: "achievements", "aria-labelledby": "certification-heading" },
         e("div", { className: "shell" },
