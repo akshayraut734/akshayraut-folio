@@ -75,6 +75,7 @@ function App() {
   const [menuOpen, setMenuOpen] = useState(false);
   const [filter, setFilter] = useState("All");
   const [avatarFailed, setAvatarFailed] = useState(false);
+  const [heroPhotoFailed, setHeroPhotoFailed] = useState(false);
   useEffect(() => {
     try { localStorage.setItem("portfolio-theme", theme); } catch (err) {}
     document.documentElement.style.colorScheme = theme;
@@ -146,8 +147,8 @@ function App() {
             )
           ),
           e("div", { className: "hero-portrait" },
-            e("div", { className: "portrait-frame" },
-              avatarFailed ? e("span", { className: "portrait-fallback", "aria-label": "Akshay Raut" }, "AR") : e("img", { src: profile.avatar, alt: "Akshay Raut", onError: () => setAvatarFailed(true) })
+            e("div", { className: "portrait-frame" + (heroPhotoFailed ? " fallback-frame" : "") },
+              heroPhotoFailed && avatarFailed ? e("span", { className: "portrait-fallback", "aria-label": "Akshay Raut" }, "AR") : e("img", { src: heroPhotoFailed ? profile.avatar : profile.heroPortrait, alt: "Akshay Raut", width: 460, height: 460, onError: () => heroPhotoFailed ? setAvatarFailed(true) : setHeroPhotoFailed(true) })
             ),
             e("div", { className: "portrait-note" }, e("span", { className: "portrait-line", "aria-hidden": true }), "Based in ", profile.location)
           )
