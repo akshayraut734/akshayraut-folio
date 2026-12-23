@@ -6,7 +6,7 @@ export const profile = {
   github: "https://github.com/akshayraut734",
   linkedin: "https://www.linkedin.com/in/akshay-raut-17961a115/",
   avatar: "https://avatars.githubusercontent.com/u/82512113?v=4",
-  heroPortrait: "/assets/images/akshay-original-portrait.png",
+  heroPortrait: "/assets/images/akshay-editorial-navy.jpg",
   summary:
     "I turn complex data into actionable business insights. With 4+ years of experience, I specialize in banking analytics, advanced SQL, Python automation, and predictive modeling."
 };

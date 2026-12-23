@@ -148,7 +148,7 @@ function App() {
           ),
           e("div", { className: "hero-portrait" },
             e("div", { className: "portrait-frame" + (heroPhotoFailed ? " fallback-frame" : "") },
-              heroPhotoFailed && avatarFailed ? e("span", { className: "portrait-fallback", "aria-label": "Akshay Raut" }, "AR") : e("img", { src: heroPhotoFailed ? profile.avatar : profile.heroPortrait, alt: "Akshay Raut", width: 460, height: 460, onError: () => heroPhotoFailed ? setAvatarFailed(true) : setHeroPhotoFailed(true) })
+              heroPhotoFailed && avatarFailed ? e("span", { className: "portrait-fallback", "aria-label": "Akshay Raut" }, "AR") : e("img", { src: heroPhotoFailed ? profile.avatar : profile.heroPortrait, alt: "Akshay Raut", width: 1024, height: 1280, onError: () => heroPhotoFailed ? setAvatarFailed(true) : setHeroPhotoFailed(true) })
             ),
             e("div", { className: "portrait-note" }, e("span", { className: "portrait-line", "aria-hidden": true }), "Based in ", profile.location)
           )
