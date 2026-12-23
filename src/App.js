@@ -114,7 +114,7 @@ function App() {
     e("header", { className: "site-header" },
       e("div", { className: "shell navbar" },
         e("a", { href: "#home", className: "logo", onClick: closeMenu, "aria-label": "Akshay Raut home" },
-          e("img", { className: "logo-mark", src: "/assets/images/akshay-brand-mark.png", alt: "", width: 38, height: 38 }), e("span", null, "Akshay", e("b", null, " Raut"))
+          e("img", { className: "logo-mark", src: "/assets/images/akshay-monogram.png", alt: "", width: 43, height: 43 }), e("span", null, "Akshay", e("b", null, " Raut"))
         ),
         e("nav", { className: "nav-links" + (menuOpen ? " open" : ""), id: "main-navigation", "aria-label": "Main navigation" },
           ...nav.map(([href, label]) => e("a", { href, key: href, onClick: closeMenu }, label))
