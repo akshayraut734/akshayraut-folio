@@ -2,7 +2,7 @@ export const profile = {
   name: "Akshay Raut",
   role: "Data Analyst & Engineer",
   location: "Pune, India",
-  email: "akshayraut141096@gmail.com",
+  email: "akshayraut734@gmail.com",
   github: "https://github.com/akshayraut734",
   linkedin: "https://www.linkedin.com/in/akshay-raut-17961a115/",
   avatar: "https://avatars.githubusercontent.com/u/82512113?v=4",

@@ -34,7 +34,7 @@ const greeting = {
 const socialMediaLinks = {
   github: "https://github.com/akshayraut734",
   linkedin: "https://www.linkedin.com/in/akshay-raut-17961a115/",
-  gmail: "akshayraut141096@gmail.com",
+  gmail: "akshayraut734@gmail.com",
   gitlab: "",
   facebook: "",
   medium: "",
@@ -316,7 +316,7 @@ const contactInfo = {
   subtitle:
     "Discuss a project or an opportunity? My inbox is open for all.",
   number: "+91-9011141099",
-  email_address: "akshayraut141096@gmail.com"
+  email_address: "akshayraut734@gmail.com"
 };
 
 // Twitter Section
